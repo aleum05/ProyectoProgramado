@@ -12,16 +12,20 @@ public class RespuestaJugador {
     //Guarda una pregunta educativa y comprueba si la respuesta del jugador es correcta.
     private int numeroNivel;
     private int numeroPregunta;
-    private boolean respuestaSeleccionada;
+    private String respuestaSeleccionada;
     private boolean correcta;
 
-    public RespuestaJugador(int numeroNivel,int numeroPregunta,boolean respuestaSeleccionada,boolean correcta) {
+    // Constructor
+    public RespuestaJugador(int numeroNivel, int numeroPregunta,
+            String respuestaSeleccionada, boolean correcta) {
+
         this.numeroNivel = numeroNivel;
         this.numeroPregunta = numeroPregunta;
         this.respuestaSeleccionada = respuestaSeleccionada;
         this.correcta = correcta;
     }
 
+    // Getters
     public int getNumeroNivel() {
         return numeroNivel;
     }
@@ -30,7 +34,7 @@ public class RespuestaJugador {
         return numeroPregunta;
     }
 
-    public boolean isRespuestaSeleccionada() {
+    public String getRespuestaSeleccionada() {
         return respuestaSeleccionada;
     }
 

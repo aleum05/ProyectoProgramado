@@ -11,16 +11,43 @@ package modelo;
 public class Nutria extends Personaje {
 //Representa a la protagonista y administra su vida (corazones).
 
-    public Nutria(String nombre, int corazones) {
-        super(nombre, corazones);
+   private int vidas;
+    private int vidasMaximas;
+
+    // Constructor
+    public Nutria(String nombre) {
+        super(nombre);
+        this.vidas = 3;
+        this.vidasMaximas = 3;
+    }
+
+    // Reduce una vida cuando recibe daño
+    public void recibirGolpe() {
+        if (vidas > 0) {
+            vidas--;
+        }
+    }
+
+    // Recupera las tres vidas
+    public void reiniciarVidas() {
+        vidas = vidasMaximas;
+    }
+
+    // Comprueba si la nutria perdió todas sus vidas
+    public boolean estaDerrotada() {
+        return vidas == 0;
+    }
+
+    public int getVidas() {
+        return vidas;
+    }
+
+    public int getVidasMaximas() {
+        return vidasMaximas;
     }
 
     @Override
-    public void recibirGolpe() {
-        setCorazones(getCorazones() - 1);
-    }
-
-    public void reiniciarVida() {
-        setCorazones(getCorazonesMaximos());
+    public String obtenerDescripcion() {
+        return "Soy la nutria, guardiana del agua.";
     }
 }

@@ -8,31 +8,34 @@ package modelo;
  *
  * @author Alejandra
  */
-public class Pregunta {
+public class Pregunta implements Evaluable {
 
     private String enunciado;
-    private boolean respuestaCorrecta;
-    private String explicacion;
+    private String[] opciones;
+    private String respuestaCorrecta;
 
-    public Pregunta(String enunciado,boolean respuestaCorrecta,String explicacion) {
+    // Constructor
+    public Pregunta(String enunciado, String[] opciones,
+            String respuestaCorrecta) {
+
         this.enunciado = enunciado;
+        this.opciones = opciones;
         this.respuestaCorrecta = respuestaCorrecta;
-        this.explicacion = explicacion;
     }
 
+    // Obtener el enunciado
     public String getEnunciado() {
         return enunciado;
     }
 
-    public boolean getRespuestaCorrecta() {
-        return respuestaCorrecta;
+    // Obtener las opciones
+    public String[] getOpciones() {
+        return opciones;
     }
 
-    public String getExplicacion() {
-        return explicacion;
+    // Evaluar la respuesta seleccionada
+    @Override
+    public boolean evaluarRespuesta(String respuesta) {
+        return respuestaCorrecta.equalsIgnoreCase(respuesta);
     }
-
-    public boolean verificarRespuesta(boolean respuesta) {
-        return respuesta == respuestaCorrecta;
-    }
-}
+}//fin de la clase

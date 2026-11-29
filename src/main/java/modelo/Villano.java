@@ -11,16 +11,40 @@ package modelo;
 public class Villano extends Personaje {
 //Representa al enemigo que la nutria debe derrotar en cada nivel.
 
-    public Villano(String nombre, int corazones) {
-        super(nombre, corazones);
+    private int resistencia;
+    private int resistenciaMaxima;
+
+    //Constructor
+    public Villano(String nombre) {
+        super(nombre);
+        this.resistencia = 5;
+        this.resistenciaMaxima = 5;
+    }
+
+    //Reduce la resistencia cuando la nutria responde correctamente
+    public void perderResistencia() {
+        if (resistencia > 0) {
+            resistencia--;
+        }
+    }
+
+    //Recupera los cinco puntos de resistencia
+    public void reiniciarResistencia() {
+        resistencia = resistenciaMaxima;
+    }
+
+    //Consulta la resistencia actual
+    public int getResistencia() {
+        return resistencia;
+    }
+
+    //Consulta la resistencia máxima
+    public int getResistenciaMaxima() {
+        return resistenciaMaxima;
     }
 
     @Override
-    public void recibirGolpe() {
-        setCorazones(getCorazones() - 1);
-    }
-
-    public void reiniciarVida() {
-        setCorazones(getCorazonesMaximos());
+    public String obtenerDescripcion() {
+        return "Acabare con toda el agua de este lugar.";
     }
 }
