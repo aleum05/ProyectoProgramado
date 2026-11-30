@@ -4,10 +4,34 @@
  */
 package controlador;
 
+import modelo.Partida;
+
 /**
  *
- * @author Alejandra
+ * @author Fernis
  */
 public class ControladorJuego {
     
-}
+    private Partida partida;
+    
+    // Constructor del controlador
+    public ControladorJuego() {
+        partida = new Partida();
+    }
+    
+    // Método encargado de iniciar el flujo del juego
+    public void iniciarJuego() {
+
+    }
+    
+    // Método encargado de mostrar el menú principal
+    public void mostrarMenu() {
+
+    }
+    
+    // Método encargado de gestionar el avance entre niveles
+    public void avanzarNivel() {
+
+    }
+    
+} //Fin clase ControladorJuego
