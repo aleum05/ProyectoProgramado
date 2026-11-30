@@ -4,19 +4,31 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Alejandra
  */
 public class GUI_Menu extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Menu.class.getName());
 
     /**
      * Creates new form GUI_Menu
      */
     public GUI_Menu() {
         initComponents();
+    }
+    
+    public void addMenuListener (ActionListener listener)
+    {
+        btnJugar.setActionCommand("JUGAR");
+        btnInstrucciones.setActionCommand("INSTRUCCIONES");
+        btnSalir.setActionCommand("SALIR");
+        
+        btnJugar.addActionListener(listener);
+        btnInstrucciones.addActionListener(listener);
+        btnSalir.addActionListener(listener);
     }
 
     /**
@@ -28,47 +40,87 @@ public class GUI_Menu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlFondo = new javax.swing.JPanel();
+        btnMusica = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
+        btnInstrucciones = new javax.swing.JButton();
+        btnJugar = new javax.swing.JButton();
+        lblTitulo = new javax.swing.JLabel();
+        lblFondo = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(900, 550));
+
+        pnlFondo.setBackground(new java.awt.Color(0, 204, 204));
+        pnlFondo.setPreferredSize(new java.awt.Dimension(900, 550));
+        pnlFondo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnMusica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_musica_activada_96.png"))); // NOI18N
+        btnMusica.setContentAreaFilled(false);
+        btnMusica.addActionListener(this::btnMusicaActionPerformed);
+        pnlFondo.add(btnMusica, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 410, -1, -1));
+
+        btnSalir.setBackground(new java.awt.Color(0, 153, 153));
+        btnSalir.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
+        btnSalir.setForeground(new java.awt.Color(255, 255, 255));
+        btnSalir.setText("SALIR");
+        btnSalir.setToolTipText("");
+        btnSalir.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSalir.setPreferredSize(new java.awt.Dimension(300, 55));
+        pnlFondo.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 410, -1, -1));
+
+        btnInstrucciones.setBackground(new java.awt.Color(0, 153, 153));
+        btnInstrucciones.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
+        btnInstrucciones.setForeground(new java.awt.Color(255, 255, 255));
+        btnInstrucciones.setText("INSTRUCCIONES");
+        btnInstrucciones.setToolTipText("");
+        btnInstrucciones.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnInstrucciones.setPreferredSize(new java.awt.Dimension(300, 55));
+        pnlFondo.add(btnInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 340, -1, -1));
+
+        btnJugar.setBackground(new java.awt.Color(0, 153, 153));
+        btnJugar.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
+        btnJugar.setForeground(new java.awt.Color(255, 255, 255));
+        btnJugar.setText("JUGAR");
+        btnJugar.setToolTipText("");
+        btnJugar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnJugar.setPreferredSize(new java.awt.Dimension(300, 55));
+        pnlFondo.add(btnJugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 270, -1, -1));
+
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/titulo_guardian_500x212_nitido.png"))); // NOI18N
+        lblTitulo.setToolTipText("");
+        pnlFondo.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 10, -1, -1));
+
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Río tropical entre manglares y peces.png"))); // NOI18N
+        pnlFondo.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, 887, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, 539, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnMusicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMusicaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnMusicaActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Menu().setVisible(true));
-    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnInstrucciones;
+    private javax.swing.JButton btnJugar;
+    private javax.swing.JButton btnMusica;
+    private javax.swing.JButton btnSalir;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel pnlFondo;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,21 +4,36 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Alejandra
  */
 public class GUI_Mapa extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Mapa.class.getName());
-
     /**
      * Creates new form GUI_Mapa
      */
     public GUI_Mapa() {
         initComponents();
     }
+    
+    public void addMapaListener (ActionListener listener)
+    {
+        btnVolverMenu.setActionCommand("VOLVER AL MENU");
+        btnNivel1.setActionCommand("NIVEL_1");
+        btnNivel2.setActionCommand("NIVEL_2");
+        btnNivel3.setActionCommand("NIVEL_3");
+        btnNivel4.setActionCommand("NIVEL_4");
 
+        btnNivel1.addActionListener(listener);
+        btnNivel2.addActionListener(listener);
+        btnNivel3.addActionListener(listener);
+        btnNivel4.addActionListener(listener);
+        btnVolverMenu.addActionListener(listener);
+    }
+        
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,47 +43,71 @@ public class GUI_Mapa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlFondo = new javax.swing.JPanel();
+        btnNivel1 = new javax.swing.JButton();
+        btnNivel2 = new javax.swing.JButton();
+        btnNivel3 = new javax.swing.JButton();
+        btnNivel4 = new javax.swing.JButton();
+        btnVolverMenu = new javax.swing.JButton();
+        lblMapa = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        pnlFondo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnNivel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_nivel1_280x280_visible250.png"))); // NOI18N
+        btnNivel1.setContentAreaFilled(false);
+        pnlFondo.add(btnNivel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 480, 260, 240));
+
+        btnNivel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_nivel2_280x280.png"))); // NOI18N
+        btnNivel2.setContentAreaFilled(false);
+        btnNivel2.addActionListener(this::btnNivel2ActionPerformed);
+        pnlFondo.add(btnNivel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 490, -1, 250));
+
+        btnNivel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_nivel3_280x280.png"))); // NOI18N
+        btnNivel3.setContentAreaFilled(false);
+        pnlFondo.add(btnNivel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 190, 210, 240));
+
+        btnNivel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_nivel4_280x280.png"))); // NOI18N
+        btnNivel4.setContentAreaFilled(false);
+        pnlFondo.add(btnNivel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 10, -1, 250));
+
+        btnVolverMenu.setBackground(new java.awt.Color(0, 204, 102));
+        btnVolverMenu.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
+        btnVolverMenu.setText("VOLVER AL MENU");
+        btnVolverMenu.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolverMenu.setPreferredSize(new java.awt.Dimension(250, 55));
+        pnlFondo.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 70, 210, -1));
+
+        lblMapa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Mapa selvático con río serpenteante y cuatro claros.png"))); // NOI18N
+        pnlFondo.add(lblMapa, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 970));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnNivel2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNivel2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnNivel2ActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Mapa().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnNivel1;
+    private javax.swing.JButton btnNivel2;
+    private javax.swing.JButton btnNivel3;
+    private javax.swing.JButton btnNivel4;
+    private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JLabel lblMapa;
+    private javax.swing.JPanel pnlFondo;
     // End of variables declaration//GEN-END:variables
 }
