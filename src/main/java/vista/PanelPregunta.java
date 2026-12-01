@@ -135,6 +135,7 @@ public class PanelPregunta extends javax.swing.JPanel
         lblNumeroPregunta.setText("Pregunta 1 de 5");
         add(lblNumeroPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 20, -1, -1));
 
+        txtPregunta.setEditable(false);
         txtPregunta.setColumns(20);
         txtPregunta.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         txtPregunta.setRows(5);
@@ -142,6 +143,7 @@ public class PanelPregunta extends javax.swing.JPanel
 
         add(spPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 610, 60));
 
+        txtOpcionA.setEditable(false);
         txtOpcionA.setColumns(20);
         txtOpcionA.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         txtOpcionA.setRows(5);
@@ -153,6 +155,7 @@ public class PanelPregunta extends javax.swing.JPanel
         btnOpcionA.setText("OPCION A");
         add(btnOpcionA, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 150, -1, 40));
 
+        txtOpcionB.setEditable(false);
         txtOpcionB.setColumns(20);
         txtOpcionB.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         txtOpcionB.setRows(5);
@@ -164,6 +167,7 @@ public class PanelPregunta extends javax.swing.JPanel
         btnOpcionB.setText("OPCION B");
         add(btnOpcionB, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, -1, 40));
 
+        txtOpcionC.setEditable(false);
         txtOpcionC.setColumns(20);
         txtOpcionC.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         txtOpcionC.setRows(5);
@@ -175,6 +179,7 @@ public class PanelPregunta extends javax.swing.JPanel
         btnOpcionC.setText("OPCION C");
         add(btnOpcionC, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 290, -1, 40));
 
+        txtRetroAlimentacion.setEditable(false);
         txtRetroAlimentacion.setColumns(20);
         txtRetroAlimentacion.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         txtRetroAlimentacion.setRows(5);

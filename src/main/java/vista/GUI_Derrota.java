@@ -4,19 +4,35 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author jose0
  */
-public class GUI_Derrota extends javax.swing.JFrame {
+public class GUI_Derrota extends javax.swing.JFrame 
+{
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Derrota.class.getName());
-
     /**
      * Creates new form GUI_Derrota
      */
-    public GUI_Derrota() {
+    public GUI_Derrota() 
+    {
         initComponents();
+    }
+    
+    public void addDerrotaActionListener(ActionListener listener)
+    {
+        btnReintentar.setActionCommand("REINTENTAR NIVEL");
+        btnVolverAlMenu.setActionCommand("VOLVER AL MENU");
+        
+        btnReintentar.addActionListener(listener);
+        btnVolverAlMenu.addActionListener(listener);
+    }
+    
+    public void mostrarRetroalimentacion(String mensaje)
+    {
+        txtRetroalimentacion.setText(mensaje);
     }
 
     /**
@@ -28,47 +44,68 @@ public class GUI_Derrota extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        btnReintentar = new javax.swing.JButton();
+        btnVolverAlMenu = new javax.swing.JButton();
+        spRetroalimentacion = new javax.swing.JScrollPane();
+        txtRetroalimentacion = new javax.swing.JTextArea();
+        lblFondoDerrota = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnReintentar.setBackground(new java.awt.Color(102, 153, 0));
+        btnReintentar.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnReintentar.setText("REINTENTAR NIVEL");
+        btnReintentar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(btnReintentar, new org.netbeans.lib.awtextra.AbsoluteConstraints(148, 727, 180, 40));
+
+        btnVolverAlMenu.setBackground(new java.awt.Color(102, 153, 0));
+        btnVolverAlMenu.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnVolverAlMenu.setText("VOLVER AL MENU");
+        btnVolverAlMenu.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(btnVolverAlMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(1290, 727, 160, 50));
+
+        txtRetroalimentacion.setEditable(false);
+        txtRetroalimentacion.setBackground(new java.awt.Color(255, 204, 51));
+        txtRetroalimentacion.setColumns(20);
+        txtRetroalimentacion.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
+        txtRetroalimentacion.setLineWrap(true);
+        txtRetroalimentacion.setRows(5);
+        txtRetroalimentacion.setToolTipText("");
+        txtRetroalimentacion.setWrapStyleWord(true);
+        txtRetroalimentacion.setAlignmentX(4.0F);
+        txtRetroalimentacion.setAlignmentY(4.0F);
+        txtRetroalimentacion.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        spRetroalimentacion.setViewportView(txtRetroalimentacion);
+
+        jPanel1.add(spRetroalimentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 360, 580, 110));
+
+        lblFondoDerrota.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/¡Derrota de la nutria aventurera!.png"))); // NOI18N
+        lblFondoDerrota.setText("jLabel1");
+        jPanel1.add(lblFondoDerrota, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 862));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1541, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Derrota().setVisible(true));
-    }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnReintentar;
+    private javax.swing.JButton btnVolverAlMenu;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblFondoDerrota;
+    private javax.swing.JScrollPane spRetroalimentacion;
+    private javax.swing.JTextArea txtRetroalimentacion;
     // End of variables declaration//GEN-END:variables
 }
