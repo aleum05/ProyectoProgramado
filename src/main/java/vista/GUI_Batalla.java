@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
+import java.awt.Image;
 import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 /**
@@ -11,37 +12,105 @@ import javax.swing.ImageIcon;
  */
 public class GUI_Batalla extends javax.swing.JFrame 
 {    
-    // Objeto que contiene el panel donde se muestran las preguntas.
-    private PanelPregunta panelPregunta;
     /**
      * Creates new form GUI_Batalla
      */
+    
     public GUI_Batalla()
     {
         initComponents();
         
-        // Creamos un objeto de la clase PanelPreguntas.
-        panelPregunta = new PanelPregunta();
+        // Configuramos el área de la pregunta.
+        txtPregunta.setEditable(false);
+        txtPregunta.setLineWrap(true);
+        txtPregunta.setWrapStyleWord(true);
 
-        // Establecemos las dimensiones del panel de preguntas.
-        panelPregunta.setBounds(450, 250, 762, 441);
+        // Configuramos las opciones.
+        txtOpcionA.setEditable(false);
+        txtOpcionA.setLineWrap(true);
+        txtOpcionA.setWrapStyleWord(true);
 
-        // Agregamos el panel de preguntas al panel principal de la batalla.
-        pnlFondoBatalla.add(panelPregunta);
+        txtOpcionB.setEditable(false);
+        txtOpcionB.setLineWrap(true);
+        txtOpcionB.setWrapStyleWord(true);
+
+        txtOpcionC.setEditable(false);
+        txtOpcionC.setLineWrap(true);
+        txtOpcionC.setWrapStyleWord(true);
+
+        // Configuramos la retroalimentación.
+        txtRetroAlimentacion.setEditable(false);
+        txtRetroAlimentacion.setLineWrap(true);
+        txtRetroAlimentacion.setWrapStyleWord(true);
     }
     
-    // Permite que el controlador acceda al panel de preguntas.
-    public PanelPregunta getPanelPregunta() 
-    {
-        return panelPregunta;
-    }
     
-    // Permite conectar los botones del panel con el controlador.
-    public void addPreguntaListener(ActionListener listener) 
-    {
-        panelPregunta.addPreguntaListener(listener);
-    }
-    
+    // Actualiza el número de pregunta.
+    public void actualizarNumeroPregunta(int numero) {
+
+        lblNumeroPregunta.setText("Pregunta " + numero + " de 5");
+
+    }//Fin de actualizarNumeroPregunta
+
+
+    // Muestra el enunciado de la pregunta.
+    public void mostrarPregunta(String pregunta) {
+
+        txtPregunta.setText(pregunta);
+
+    }//Fin de mostrarPregunta
+
+
+    // Muestra las tres opciones de respuesta.
+    public void mostrarOpciones(String a, String b, String c) {
+
+        txtOpcionA.setText(a);
+        txtOpcionB.setText(b);
+        txtOpcionC.setText(c);
+
+    }//Fin de mostrarOpciones
+
+
+    // Muestra la retroalimentación de la respuesta.
+    public void mostrarRetroalimentacion(String texto) {
+
+        txtRetroAlimentacion.setText(texto);
+
+    }//Fin de mostrarRetroalimentacion
+
+
+    // Limpia el área de retroalimentación.
+    public void limpiarRetroalimentacion() {
+
+        txtRetroAlimentacion.setText("");
+
+    }//Fin de limpiarRetroalimentacion
+
+
+    // Habilita o deshabilita los botones de respuesta.
+    public void habilitarOpciones(boolean habilitar) {
+
+        btnOpcionA.setEnabled(habilitar);
+        btnOpcionB.setEnabled(habilitar);
+        btnOpcionC.setEnabled(habilitar);
+
+    }//Fin de habilitarOpciones
+
+
+    // Conecta los botones de respuesta con el controlador.
+    public void addPreguntaListener(ActionListener listener) {
+
+        btnOpcionA.setActionCommand("OPCION A");
+        btnOpcionB.setActionCommand("OPCION B");
+        btnOpcionC.setActionCommand("OPCION C");
+
+        btnOpcionA.addActionListener(listener);
+        btnOpcionB.addActionListener(listener);
+        btnOpcionC.addActionListener(listener);
+
+    }//Fin de addPreguntaListener
+
+
     public void addVolverListener(ActionListener listener)
     {
         btnVolverMapa.setActionCommand("VOLVER AL MAPA");
@@ -95,7 +164,7 @@ public class GUI_Batalla extends javax.swing.JFrame
         {
             // Cambiamos el fondo de batalla.
             lblFondoBatalla.setIcon(new ImageIcon(
-                getClass().getResource("/images/fondo_nivel3_900x550.png")
+                getClass().getResource("/images/fondo_nivel3.png")
             ));
 
             // Mostramos la imagen grande del murciélago.
@@ -119,7 +188,7 @@ public class GUI_Batalla extends javax.swing.JFrame
         {
             // Cambiamos el fondo de batalla.
             lblFondoBatalla.setIcon(new ImageIcon(
-                getClass().getResource("/images/fondo_nivel4_900x550.png")
+                getClass().getResource("/images/fondo_nivel4.png")
             ));
 
             // Mostramos la imagen grande del jaguar.
@@ -138,6 +207,20 @@ public class GUI_Batalla extends javax.swing.JFrame
             ));
         }
     }
+    
+        // Ajustar el tamaño de la imagen de fondo.
+    private void ajustarFondo(String ruta) {
+
+        ImageIcon imagen = new ImageIcon(
+                getClass().getResource(ruta));
+
+        Image imagenAjustada = imagen.getImage().getScaledInstance(
+                lblFondoBatalla.getWidth(),
+                lblFondoBatalla.getHeight(),
+                Image.SCALE_SMOOTH);
+
+        lblFondoBatalla.setIcon(new ImageIcon(imagenAjustada));
+    }//
 
     // Prepara los indicadores y las preguntas al comenzar una batalla.
     public void prepararBatalla()
@@ -147,16 +230,7 @@ public class GUI_Batalla extends javax.swing.JFrame
 
         // Restablecemos los cinco puntos de resistencia del villano.
         actualizarResistencia(5);
-
-        // Limpiamos la retroalimentación de la pregunta anterior.
-        panelPregunta.limpiarRetroalimentacion();
-
-        // Habilitamos nuevamente los botones de respuesta.
-        panelPregunta.habilitarOpciones(true);
     }
-    
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -173,6 +247,21 @@ public class GUI_Batalla extends javax.swing.JFrame
         lblVillana = new javax.swing.JLabel();
         lblVillanaIcono = new javax.swing.JLabel();
         pnlPreguntas = new javax.swing.JPanel();
+        lblNumeroPregunta = new javax.swing.JLabel();
+        spPregunta = new javax.swing.JScrollPane();
+        txtPregunta = new javax.swing.JTextArea();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        txtOpcionA = new javax.swing.JTextArea();
+        btnOpcionA = new javax.swing.JButton();
+        spOpcionB = new javax.swing.JScrollPane();
+        txtOpcionB = new javax.swing.JTextArea();
+        btnOpcionB = new javax.swing.JButton();
+        spOpcionC = new javax.swing.JScrollPane();
+        txtOpcionC = new javax.swing.JTextArea();
+        btnOpcionC = new javax.swing.JButton();
+        spRetroAlimentacion = new javax.swing.JScrollPane();
+        txtRetroAlimentacion = new javax.swing.JTextArea();
+        lblRetroAlimentacion = new javax.swing.JLabel();
         lblVida1 = new javax.swing.JLabel();
         lblVida2 = new javax.swing.JLabel();
         lblVida3 = new javax.swing.JLabel();
@@ -198,15 +287,114 @@ public class GUI_Batalla extends javax.swing.JFrame
         lblVillanaIcono.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/villana_mona_retrato_160x160.png"))); // NOI18N
         pnlFondoBatalla.add(lblVillanaIcono, new org.netbeans.lib.awtextra.AbsoluteConstraints(1380, 10, -1, 120));
 
+        pnlPreguntas.setBackground(new java.awt.Color(0, 153, 102));
+        pnlPreguntas.setPreferredSize(new java.awt.Dimension(760, 440));
+
+        lblNumeroPregunta.setBackground(new java.awt.Color(255, 255, 255));
+        lblNumeroPregunta.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        lblNumeroPregunta.setText("Pregunta 1 de 5");
+
+        txtPregunta.setEditable(false);
+        txtPregunta.setColumns(20);
+        txtPregunta.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        txtPregunta.setRows(5);
+        spPregunta.setViewportView(txtPregunta);
+
+        txtOpcionA.setEditable(false);
+        txtOpcionA.setColumns(20);
+        txtOpcionA.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        txtOpcionA.setRows(5);
+        jScrollPane4.setViewportView(txtOpcionA);
+
+        btnOpcionA.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnOpcionA.setText("OPCION A");
+
+        txtOpcionB.setEditable(false);
+        txtOpcionB.setColumns(20);
+        txtOpcionB.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        txtOpcionB.setRows(5);
+        spOpcionB.setViewportView(txtOpcionB);
+
+        btnOpcionB.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnOpcionB.setText("OPCION B");
+
+        txtOpcionC.setEditable(false);
+        txtOpcionC.setColumns(20);
+        txtOpcionC.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        txtOpcionC.setRows(5);
+        spOpcionC.setViewportView(txtOpcionC);
+
+        btnOpcionC.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnOpcionC.setText("OPCION C");
+
+        txtRetroAlimentacion.setEditable(false);
+        txtRetroAlimentacion.setColumns(20);
+        txtRetroAlimentacion.setFont(new java.awt.Font("Times New Roman", 1, 14)); // NOI18N
+        txtRetroAlimentacion.setRows(5);
+        spRetroAlimentacion.setViewportView(txtRetroAlimentacion);
+
+        lblRetroAlimentacion.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        lblRetroAlimentacion.setText("RETROALIMENTACIÓN:");
+
         javax.swing.GroupLayout pnlPreguntasLayout = new javax.swing.GroupLayout(pnlPreguntas);
         pnlPreguntas.setLayout(pnlPreguntasLayout);
         pnlPreguntasLayout.setHorizontalGroup(
             pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 762, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addGap(260, 260, 260)
+                            .addComponent(lblNumeroPregunta))
+                        .addComponent(spPregunta, javax.swing.GroupLayout.PREFERRED_SIZE, 610, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addComponent(btnOpcionA)
+                            .addGap(70, 70, 70)
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addComponent(btnOpcionB)
+                            .addGap(70, 70, 70)
+                            .addComponent(spOpcionB, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addComponent(btnOpcionC)
+                            .addGap(71, 71, 71)
+                            .addComponent(spOpcionC, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addComponent(lblRetroAlimentacion)
+                            .addGap(57, 57, 57)
+                            .addComponent(spRetroAlimentacion, javax.swing.GroupLayout.PREFERRED_SIZE, 380, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         pnlPreguntasLayout.setVerticalGroup(
             pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 441, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(lblNumeroPregunta)
+                    .addGap(17, 17, 17)
+                    .addComponent(spPregunta, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(30, 30, 30)
+                    .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(btnOpcionA, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(20, 20, 20)
+                    .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(btnOpcionB, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(spOpcionB, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(20, 20, 20)
+                    .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(btnOpcionC, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(spOpcionC, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(20, 20, 20)
+                    .addGroup(pnlPreguntasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(pnlPreguntasLayout.createSequentialGroup()
+                            .addGap(6, 6, 6)
+                            .addComponent(lblRetroAlimentacion, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(spRetroAlimentacion, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         pnlFondoBatalla.add(pnlPreguntas, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 320, -1, -1));
@@ -227,7 +415,7 @@ public class GUI_Batalla extends javax.swing.JFrame
         barraResistenciaVillano.setStringPainted(true);
         pnlFondoBatalla.add(barraResistenciaVillano, new org.netbeans.lib.awtextra.AbsoluteConstraints(1230, 150, 270, 30));
 
-        lblNombreNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/titulo_nivel_1_900x300.png"))); // NOI18N
+        lblNombreNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/titulo_nivel_2_900x300.png"))); // NOI18N
         pnlFondoBatalla.add(lblNombreNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 0, -1, -1));
 
         btnVolverMapa.setBackground(new java.awt.Color(0, 204, 153));
@@ -236,7 +424,7 @@ public class GUI_Batalla extends javax.swing.JFrame
         btnVolverMapa.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         pnlFondoBatalla.add(btnVolverMapa, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 730, -1, -1));
 
-        lblFondoBatalla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo_nivel2.png.png"))); // NOI18N
+        lblFondoBatalla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo_nivel2.png"))); // NOI18N
         pnlFondoBatalla.add(lblFondoBatalla, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -256,11 +444,17 @@ public class GUI_Batalla extends javax.swing.JFrame
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JProgressBar barraResistenciaVillano;
+    private javax.swing.JButton btnOpcionA;
+    private javax.swing.JButton btnOpcionB;
+    private javax.swing.JButton btnOpcionC;
     private javax.swing.JButton btnVolverMapa;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JLabel lblFondoBatalla;
     private javax.swing.JLabel lblNombreNivel;
+    private javax.swing.JLabel lblNumeroPregunta;
     private javax.swing.JLabel lblNutria;
     private javax.swing.JLabel lblNutriaIcono;
+    private javax.swing.JLabel lblRetroAlimentacion;
     private javax.swing.JLabel lblVida1;
     private javax.swing.JLabel lblVida2;
     private javax.swing.JLabel lblVida3;
@@ -268,5 +462,14 @@ public class GUI_Batalla extends javax.swing.JFrame
     private javax.swing.JLabel lblVillanaIcono;
     private javax.swing.JPanel pnlFondoBatalla;
     private javax.swing.JPanel pnlPreguntas;
+    private javax.swing.JScrollPane spOpcionB;
+    private javax.swing.JScrollPane spOpcionC;
+    private javax.swing.JScrollPane spPregunta;
+    private javax.swing.JScrollPane spRetroAlimentacion;
+    private javax.swing.JTextArea txtOpcionA;
+    private javax.swing.JTextArea txtOpcionB;
+    private javax.swing.JTextArea txtOpcionC;
+    private javax.swing.JTextArea txtPregunta;
+    private javax.swing.JTextArea txtRetroAlimentacion;
     // End of variables declaration//GEN-END:variables
 }

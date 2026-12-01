@@ -388,5 +388,17 @@ public class Partida {
 
         crearNiveles();
     }//fin del metodo
+    
+    // Devuelve un mensaje de ánimo y un consejo educativo cuando
+    // el jugador pierde la partida.
+    public String obtenerRetroalimentacionDerrota() {
+
+        return "¡No te rindas, guardián! Cada intento es una "
+                + "oportunidad para aprender.\n\n"
+                + "Consejo: Lee con atención todas las opciones antes "
+                + "de responder. Recuerda que cada respuesta correcta "
+                + "reduce la resistencia del villano en 1 punto.\n\n"
+                + "¡El agua todavía necesita tu ayuda!";
+    }//fin
 
 }//fin de la clase
