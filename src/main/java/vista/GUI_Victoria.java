@@ -4,21 +4,31 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author jose0
  */
-public class GUI_Victoria extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Victoria.class.getName());
-
+public class GUI_Victoria extends javax.swing.JFrame
+{    
     /**
      * Creates new form GUI_Victoria
      */
-    public GUI_Victoria() {
+    public GUI_Victoria() 
+    {
         initComponents();
     }
 
+    // Registrar los eventos de los botones de victoria.
+    public void addVictoriaListener(ActionListener listener)
+    {
+        btnVolverMapa.setActionCommand("VOLVER AL MAPA");
+        btnSiguienteNivel.setActionCommand("SIGUIENTE NIVEL");
+
+        btnVolverMapa.addActionListener(listener);
+        btnSiguienteNivel.addActionListener(listener);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,47 +38,57 @@ public class GUI_Victoria extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        btnVolverMapa = new javax.swing.JButton();
+        btnSiguienteNivel = new javax.swing.JButton();
+        lblFondoVictoria = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnVolverMapa.setBackground(new java.awt.Color(0, 204, 153));
+        btnVolverMapa.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnVolverMapa.setText("VOLVER AL MAPA");
+        btnVolverMapa.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.add(btnVolverMapa, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 730, -1, -1));
+
+        btnSiguienteNivel.setBackground(new java.awt.Color(0, 204, 153));
+        btnSiguienteNivel.setFont(new java.awt.Font("Viner Hand ITC", 1, 14)); // NOI18N
+        btnSiguienteNivel.setText("SIGUIENTE NIVEL");
+        btnSiguienteNivel.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSiguienteNivel.addActionListener(this::btnSiguienteNivelActionPerformed);
+        jPanel1.add(btnSiguienteNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1360, 740, -1, -1));
+
+        lblFondoVictoria.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/¡Victoria! en el Bosque.png"))); // NOI18N
+        jPanel1.add(lblFondoVictoria, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSiguienteNivelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteNivelActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSiguienteNivelActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Victoria().setVisible(true));
-    }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSiguienteNivel;
+    private javax.swing.JButton btnVolverMapa;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblFondoVictoria;
     // End of variables declaration//GEN-END:variables
 }
