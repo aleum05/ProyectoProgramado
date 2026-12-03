@@ -9,9 +9,9 @@ package modelo;
  * @author Alejandra
  */
 public class Nutria extends Personaje {
-//Representa a la protagonista y administra su vida (corazones).
+    //Representa a la protagonista y administra su vida (corazones).
 
-   private int vidas;
+    private int vidas;
     private int vidasMaximas;
 
     // Constructor
@@ -33,15 +33,32 @@ public class Nutria extends Personaje {
         vidas = vidasMaximas;
     }
 
+    // Restaura la cantidad de vidas guardadas al regresar a un nivel.
+    // Esto permite que cada nivel conserve sus propias vidas.
+    public void restaurarVidas(int vidasGuardadas) {
+
+        if (vidasGuardadas < 0) {
+            vidas = 0;
+
+        } else if (vidasGuardadas > vidasMaximas) {
+            vidas = vidasMaximas;
+
+        } else {
+            vidas = vidasGuardadas;
+        }
+    }
+
     // Comprueba si la nutria perdió todas sus vidas
     public boolean estaDerrotada() {
         return vidas == 0;
     }
 
+    // Consulta la cantidad de vidas actuales
     public int getVidas() {
         return vidas;
     }
 
+    // Consulta la cantidad máxima de vidas
     public int getVidasMaximas() {
         return vidasMaximas;
     }
