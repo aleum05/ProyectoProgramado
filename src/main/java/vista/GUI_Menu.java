@@ -10,9 +10,12 @@ import java.awt.event.ActionListener;
  *
  * @author Alejandra
  */
-public class GUI_Menu extends javax.swing.JFrame {
+public class GUI_Menu extends javax.swing.JFrame 
+{
+    // Almacena el controlador que recibe los eventos del menú.
+    private ActionListener controlador;
     
-
+    
     /**
      * Creates new form GUI_Menu
      */
@@ -20,15 +23,44 @@ public class GUI_Menu extends javax.swing.JFrame {
         initComponents();
     }
     
-    public void addMenuListener (ActionListener listener)
+    
+    // Asigna los comandos y registra el controlador en los botones del menú.
+    public void addMenuListener(ActionListener listener) 
     {
+        // Guarda el controlador para utilizarlo desde el evento de música.
+        controlador = listener;
+        // Asigna un comando a cada botón.
         btnJugar.setActionCommand("JUGAR");
         btnInstrucciones.setActionCommand("INSTRUCCIONES");
         btnSalir.setActionCommand("SALIR");
-        
+        btnMusica.setActionCommand("CAMBIAR MUSICA");
+
+        // Registra el controlador en los botones del menú.
         btnJugar.addActionListener(listener);
         btnInstrucciones.addActionListener(listener);
         btnSalir.addActionListener(listener);
+
+        // Registra el controlador en el evento que ya tiene el botón de música.
+        // Esto evita agregar un segundo ActionListener.
+    }
+
+    
+    // Actualiza el ícono del botón dependiendo del estado de la música.
+    public void actualizarIconoMusica(boolean musicaActiva) 
+    {
+        // Si la música está encendida, muestra el ícono de la nota musical.
+        if (musicaActiva) {
+            btnMusica.setIcon(new javax.swing.ImageIcon(
+                    getClass().getResource("/images/icono_musica_activada_96.png")
+            ));
+
+        } else {
+
+            // Si la música está apagada, muestra el ícono de la nota tachada.
+            btnMusica.setIcon(new javax.swing.ImageIcon(
+                    getClass().getResource("/images/icono_musica_silenciada_96_limpio.png")
+            ));
+        }
     }
 
     /**
@@ -58,7 +90,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnMusica.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/icono_musica_activada_96.png"))); // NOI18N
         btnMusica.setContentAreaFilled(false);
         btnMusica.addActionListener(this::btnMusicaActionPerformed);
-        pnlFondo.add(btnMusica, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 410, -1, -1));
+        pnlFondo.add(btnMusica, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 580, -1, -1));
 
         btnSalir.setBackground(new java.awt.Color(0, 153, 153));
         btnSalir.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
@@ -67,7 +99,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnSalir.setToolTipText("");
         btnSalir.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnSalir.setPreferredSize(new java.awt.Dimension(300, 55));
-        pnlFondo.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 410, -1, -1));
+        pnlFondo.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 620, -1, -1));
 
         btnInstrucciones.setBackground(new java.awt.Color(0, 153, 153));
         btnInstrucciones.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
@@ -76,7 +108,7 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnInstrucciones.setToolTipText("");
         btnInstrucciones.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnInstrucciones.setPreferredSize(new java.awt.Dimension(300, 55));
-        pnlFondo.add(btnInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 340, -1, -1));
+        pnlFondo.add(btnInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 500, -1, -1));
 
         btnJugar.setBackground(new java.awt.Color(0, 153, 153));
         btnJugar.setFont(new java.awt.Font("Viner Hand ITC", 1, 18)); // NOI18N
@@ -85,31 +117,37 @@ public class GUI_Menu extends javax.swing.JFrame {
         btnJugar.setToolTipText("");
         btnJugar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnJugar.setPreferredSize(new java.awt.Dimension(300, 55));
-        pnlFondo.add(btnJugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 270, -1, -1));
+        pnlFondo.add(btnJugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 380, -1, -1));
 
         lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/titulo_guardian_500x212_nitido.png"))); // NOI18N
         lblTitulo.setToolTipText("");
-        pnlFondo.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 10, -1, -1));
+        pnlFondo.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 120, -1, -1));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Río tropical entre manglares y peces.png"))); // NOI18N
-        pnlFondo.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        pnlFondo.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1500, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, 887, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, 1500, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, 539, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, 1021, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnMusicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMusicaActionPerformed
-        // TODO add your handling code here:
+        // Envía el evento del botón de música al controlador principal.
+        if (controlador != null) 
+        {
+            controlador.actionPerformed(new java.awt.event.ActionEvent(btnMusica,
+                            java.awt.event.ActionEvent.ACTION_PERFORMED,
+                            "CAMBIAR MUSICA"));
+        }
     }//GEN-LAST:event_btnMusicaActionPerformed
 
 

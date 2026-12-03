@@ -96,6 +96,7 @@ public class GUI_Nivel1 extends javax.swing.JFrame
         pnlFondoNivel1.add(btnVolverMapa, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 750, -1, -1));
 
         txtInformacion.setColumns(20);
+        txtInformacion.setFont(new java.awt.Font("Times New Roman", 0, 14)); // NOI18N
         txtInformacion.setRows(5);
         jScrollPane1.setViewportView(txtInformacion);
 

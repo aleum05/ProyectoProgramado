@@ -24,11 +24,28 @@ public class GUI_Victoria extends javax.swing.JFrame
     public void addVictoriaListener(ActionListener listener)
     {
         btnVolverMapa.setActionCommand("VOLVER AL MAPA");
-        btnSiguienteNivel.setActionCommand("SIGUIENTE NIVEL");
 
         btnVolverMapa.addActionListener(listener);
         btnSiguienteNivel.addActionListener(listener);
     }
+    
+    // Configurar la ventana según el nivel completado.
+    public void configurarVictoria(int nivel)
+    {
+        if (nivel == 4)
+        {
+            btnSiguienteNivel.setText("VER RESULTADOS");
+            btnSiguienteNivel.setActionCommand("VER RESULTADOS");
+        }
+        else
+        {
+            btnSiguienteNivel.setText("SIGUIENTE NIVEL");
+            btnSiguienteNivel.setActionCommand("SIGUIENTE NIVEL");
+        }
+    }
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
